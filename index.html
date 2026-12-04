@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172c29">
+<meta name="description" content="元素118種の一字表記と魚へんの漢字364字を、4択・手書き・読みで練習する教材。">
+<title>漢字の標本室</title>
+<style>
+@font-face{font-family:"Taiwan Element Glyphs";src:url("./element-glyphs.woff") format("woff");font-display:swap}
+@font-face{font-family:"Fish Radical Glyphs";src:url("./fish-glyphs.woff") format("woff");font-display:swap}
+:root{--ink:#182e2a;--muted:#51625b;--paper:#f6f6ed;--card:#fffef8;--line:#d9ded2;--accent:#cced95;--moss:#1d4b40;--fish:#d9edf0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif}
+*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.65rem 1rem;font-weight:650}button:hover{border-color:var(--moss)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #468f80;outline-offset:3px}button:disabled{opacity:.5;cursor:default}a{color:var(--moss)}[hidden]{display:none!important}
+header{background:#172c29;color:#f8f8ed;border-bottom:1px solid #36564e} .brand{max-width:1060px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}.identity{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em}.mark{width:36px;height:36px;display:grid;place-items:center;background:var(--accent);border-radius:8px;color:var(--ink);font-family:serif;font-size:1.4rem}.brand nav{display:flex;gap:8px}.brand button{color:#f8f8ed;background:transparent;border-color:#56716a;font-size:.92rem;padding:.42rem .7rem}.brand button[aria-current="page"]{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+main{max-width:1060px;margin:auto;padding:30px 24px 38px}.hero{position:relative;isolation:isolate;overflow:hidden;background:#193730;color:#fffef3;border-radius:22px;padding:clamp(22px,5vw,46px);min-height:198px;display:grid;align-content:center}.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(90deg,transparent 20%,black)}.hero-motif{position:absolute;right:5%;top:50%;transform:translateY(-50%) rotate(-9deg);display:flex;gap:12px;z-index:-1;color:#e0efba44;font:clamp(2.8rem,9vw,6.5rem)/1.15 "Yu Mincho","Hiragino Mincho ProN",serif}.hero-motif span{border:1px solid #d4ecb033;border-radius:15px;padding:10px}.hero-motif span+span{transform:translateY(27px)}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,5.5vw,3.55rem);letter-spacing:.055em;line-height:1.25}.hero p{margin-top:12px;color:#dfebda;font-weight:550;max-width:22rem}
+.setup{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:20px}.panel,.paper{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}.panel h2,.paper h2{font-size:1.18rem;margin-bottom:12px}.choices,.modes{display:grid;gap:8px}.theme{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;min-height:65px;padding:8px 12px}.theme[aria-pressed=true],.mode[aria-pressed=true]{background:#edf6da;border-color:#527b4d;box-shadow:inset 0 0 0 1px #527b4d}.tile{width:46px;height:46px;border-radius:10px;background:#e5eac9;display:grid;place-items:center;font:1.55rem "Yu Mincho",serif}.tile.fish{background:var(--fish)}.tile.custom{background:#efe6d8}.theme small,.mode small{color:var(--muted);font-size:.86rem;font-weight:500}.theme strong,.mode strong{display:block}.modes{grid-template-columns:repeat(3,minmax(0,1fr))}.mode{min-height:67px;padding:.4rem}.mode small{display:block}.session-settings{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 10px}.session-settings label{font-weight:700}.session-settings select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.4rem}.primary{background:var(--accent);border-color:#87a46a;color:#172c29}.primary:hover{background:#dcf8ab}.full{width:100%}.secondary-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}.note{color:var(--muted);font-size:.9rem}.text-button{padding:.35rem .6rem}
+.paper{max-width:700px;margin:0 auto;padding:clamp(16px,4vw,32px)}.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.quiz-top p{font-weight:700}.track{height:7px;background:#e8ece0;border-radius:20px;overflow:hidden;margin:14px 0 19px}.track span{display:block;background:#58846a;height:100%}.question{text-align:center;margin:0 0 16px}.prompt{font-size:clamp(2rem,7vw,3.45rem);line-height:1.15;overflow-wrap:anywhere}.glyph{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}.symbol{display:inline-block;background:#edf3de;border-radius:8px;padding:0 .5em;font-size:.86rem;margin-bottom:6px}.question .note{margin-bottom:8px}.option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.option-grid button{font-size:2.1rem;min-height:72px}.correct{background:#e1f3cd;border-color:#5a8d61}.incorrect{background:#fae6dc;border-color:#b55d44}.option-grid button:disabled{opacity:1}.answer-row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}.answer-row input{flex:1 1 180px;min-width:0}.answer-row button{flex-shrink:0}input,textarea{border:1px solid #9cae9e;border-radius:9px;padding:.65rem;background:#fff;max-width:100%}
+.hand{display:grid;justify-content:center;gap:9px}.drawing{display:flex;justify-content:center;gap:10px}.square{width:min(38vw,185px);aspect-ratio:1;border:1px solid #779489;border-radius:8px;background-color:#fff;background-image:linear-gradient(90deg,transparent calc(50% - .5px),#cfdbd5 calc(50% - .5px),#cfdbd5 calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#cfdbd5 calc(50% - .5px),#cfdbd5 calc(50% + .5px),transparent calc(50% + .5px))}.square canvas{display:block;width:100%;height:100%;touch-action:none}.model{display:grid;place-items:center;font-size:clamp(4rem,18vw,8rem);line-height:1}.model-column{text-align:center}.hand-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}.feedback{margin:14px 0 0;border-radius:10px;padding:11px 14px}.feedback p+p{margin-top:3px}#next{margin-top:12px}
+#results{text-align:center}.score{font-size:3.6rem;font-weight:850;line-height:1.1;margin-bottom:12px}.result-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:15px}.misses{text-align:left;margin:15px 0 0;padding-left:1.4rem}.misses li{margin:.25rem 0}.reference{margin:18px auto 0;max-width:700px}.reference summary{cursor:pointer}.ref-list{margin:8px 0 0;padding-left:1.4rem}
+#editor .paper>p{margin-bottom:12px}#editorForm label{display:block;font-weight:700;margin:10px 0 4px}#editorForm input,#editorForm textarea{width:100%}textarea{min-height:150px;resize:vertical}#editorForm pre{white-space:pre-wrap;background:#eef3e7;padding:10px;border-radius:8px;margin:6px 0;overflow-wrap:anywhere}#customList{list-style:none;padding:0;margin:10px 0 0}#customList li{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding:7px 0}.error{color:#8b3423}.msg{min-height:1.5em;margin:6px 0!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.question h2.prompt{font-size:clamp(2rem,7vw,3.45rem);margin-bottom:0}.question details{margin-top:8px}.question details summary{cursor:pointer}
+.taiwan{font-family:"Taiwan Element Glyphs","PingFang TC",serif}.fish-glyph{font-family:"Fish Radical Glyphs","Yu Mincho",serif}
+.shape-clue{margin-top:8px}.range-settings{margin-bottom:-5px}.catalog-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}.catalog-head h2{margin-bottom:0}.catalog-search{width:100%;margin:6px 0}.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:7px;list-style:none;margin:10px 0 0;padding:0}.catalog-grid li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;padding:6px 9px;border:1px solid var(--line);border-radius:9px}.catalog-glyph{font-size:1.9rem;min-width:1.3em;text-align:center}.catalog-grid li>div{overflow-wrap:anywhere}
+@media(max-width:700px){main{padding:18px 13px 24px}.brand{padding:11px 13px}.setup{grid-template-columns:1fr;gap:12px;margin-top:12px}.hero{min-height:152px}.panel{padding:14px}.theme{min-height:59px}.session-settings{margin-top:12px}.hero-motif{right:4%;opacity:.72}.hero p{max-width:16rem}.brand button{font-size:.84rem;padding:.4rem .55rem}.identity{font-size:.93rem;gap:6px}}@media(max-width:340px){.mark{display:none}.brand{flex-wrap:wrap}.modes{gap:4px}.mode small{font-size:.77rem}}
+</style>
+<script defer src="./element-data.js"></script>
+<script defer src="./fish-data.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><div class="brand"><div class="identity"><span class="mark" aria-hidden="true">字</span>漢字の標本室</div><nav aria-label="メニュー"><button id="homeTab" type="button" aria-current="page">練習</button><button id="editorTab" type="button">テーマを追加</button></nav></div></header>
+<main>
+<section id="home">
+  <div class="hero"><div class="hero-motif" aria-hidden="true"><span>銅</span><span>鯛</span></div><h1>漢字の標本室</h1><p>テーマを選んで、見て・書いて・読んで覚えよう。</p></div>
+  <div class="setup">
+    <section class="panel" aria-labelledby="themesHeading"><h2 id="themesHeading">テーマ</h2><div id="themes" class="choices"></div><div class="secondary-row"><button id="catalogButton" class="text-button" type="button">収録漢字を見る</button></div></section>
+    <section class="panel" aria-labelledby="modesHeading"><h2 id="modesHeading">練習方法</h2><div id="modes" class="modes">
+      <button type="button" class="mode" data-mode="choice" aria-pressed="true"><strong>4択</strong><small>漢字を選ぶ</small></button>
+      <button type="button" class="mode" data-mode="write" aria-pressed="false"><strong>書き取り</strong><small>指やペンで書く</small></button>
+      <button type="button" class="mode" data-mode="read" aria-pressed="false"><strong>読み</strong><small>かなで答える</small></button>
+    </div><div id="rangeSettings" class="session-settings range-settings"><label for="range">出題範囲</label><select id="range"></select></div>
+    <div class="session-settings"><label for="amount">問題数</label><select id="amount"><option value="5">5問</option><option value="10">10問</option><option value="20">20問</option><option value="all">全問</option></select></div>
+    <button id="start" class="primary full" type="button">練習をはじめる</button>
+    <div class="secondary-row"><span class="note" id="reviewNote"></span><button id="review" class="text-button" type="button" hidden>間違えた漢字を復習</button></div></section>
+  </div>
+  <details class="reference note"><summary>収録内容と出典</summary>
+    <p>元素は台湾で使われる繁体字の一字表記を採用しています。読み問題では対応する日本語の元素名を答えます。</p>
+    <ul class="ref-list">
+      <li><a href="https://gensokanji.pages.dev/periodic-table/" target="_blank" rel="noopener">gensokanji「元素の漢字周期表」</a>（台湾正体の表記）</li>
+      <li><a href="https://www.nishina.riken.jp/enjoy/syuki.html" target="_blank" rel="noopener">理研 仁科加速器科学研究センター「元素周期表」</a>（日本語名・元素記号）</li>
+    </ul>
+    <p>魚へんは、魚が左側にある字を収録しています。魚以外の生き物、魚の部位、異体字も含みます。問題ごとに訓読み・和名か音読みかを示します。</p>
+    <ul class="ref-list">
+      <li><a href="https://nanaosakana.jp/%E9%AD%9A%E7%B7%A8%E3%81%AE%E6%BC%A2%E5%AD%97/" target="_blank" rel="noopener">いきいき七尾魚「魚偏の漢字」</a>（和名）</li>
+      <li><a href="https://kanji.jitenon.jp/cat/bushu11001/uohen" target="_blank" rel="noopener">漢字辞典オンライン「魚へんの漢字一覧」</a>（難字と読み）</li>
+      <li><a href="https://www.edrdg.org/wiki/KANJIDIC_Project.html" target="_blank" rel="noopener">Electronic Dictionary Research and Development Group「KANJIDIC2」</a>（読みを抽出・編集、<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+      <li><a href="https://github.com/cjkvi/cjkvi-ids" target="_blank" rel="noopener">CJKVI IDS</a>（字形の構成を確認）</li>
+      <li><a href="./font-license.txt" target="_blank" rel="noopener">Noto Sans CJK フォントライセンス</a>（表示用の文字を抽出）</li>
+    </ul>
+  </details>
+</section>
+<section id="quiz" class="paper" hidden aria-label="練習問題">
+  <div class="quiz-top"><p id="quizLabel"></p><button id="quit" class="text-button" type="button">練習を終了</button></div><div class="track" aria-hidden="true"><span id="bar"></span></div>
+  <div class="question"><p class="note" id="instruction"></p><p id="symbol" class="symbol" hidden></p><h2 id="prompt" class="prompt" tabindex="-1"></h2><p id="shapeClue" class="shape-clue note fish-glyph" hidden></p><details id="quizHint" class="note" hidden><summary>ヒントを見る</summary><p id="hintText"></p></details></div>
+  <div id="options" class="option-grid" hidden></div>
+  <form id="reading" class="answer-row" hidden><label for="readingInput" class="sr">読みを入力</label><input id="readingInput" type="text" placeholder="ひらがな・カタカナ" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"><button class="primary" type="submit">答え合わせ</button><button id="passRead" type="button">答えを見る</button></form>
+  <div id="writing" class="hand" hidden>
+    <div class="drawing">
+      <div class="model-column"><div class="square"><canvas id="canvas" width="370" height="370" aria-label="手書き欄"></canvas></div><p class="note">書いた字</p></div>
+      <div id="modelColumn" class="model-column" hidden><div id="model" class="square model glyph"></div><p class="note">お手本</p></div>
+    </div>
+    <div id="writeActions" class="hand-actions"><button id="undo" type="button" disabled>一画戻す</button><button id="clear" type="button" disabled>消す</button><button id="reveal" class="primary" type="button">お手本を見る</button></div>
+    <div id="markActions" class="hand-actions" hidden><button id="remembered" class="primary" type="button">書けた</button><button id="missed" type="button">もう一度練習</button></div>
+    <p id="markNote" class="note" hidden>お手本と見比べて、自分でチェックしましょう。</p>
+  </div>
+  <div id="feedback" class="feedback" role="status" hidden><p id="verdict"></p><p id="detail"></p></div>
+  <button id="next" class="primary full" type="button" hidden>次の問題</button>
+</section>
+<section id="results" class="paper" hidden aria-label="練習結果"><h2 id="resultHeading" tabindex="-1">練習結果</h2><p class="note" id="resultLabel"></p><p class="score" id="score"></p><ul id="misses" class="misses"></ul><div class="result-controls"><button id="retry" class="primary" type="button">もう一度練習</button><button id="retryMisses" type="button">今回の間違いだけ</button><button id="back" type="button">テーマ選択へ</button></div></section>
+<section id="catalog" class="paper" aria-labelledby="catalogTitle" hidden>
+  <div class="catalog-head"><h2 id="catalogTitle" tabindex="-1"></h2><button id="catalogBack" class="text-button" type="button">テーマ選択へ</button></div>
+  <label for="catalogSearch">選んだ範囲の漢字を検索</label>
+  <input id="catalogSearch" class="catalog-search" type="search" placeholder="漢字・名前・読み・元素記号" autocomplete="off">
+  <p id="catalogCount" class="note" aria-live="polite"></p><ul id="catalogEntries" class="catalog-grid"></ul>
+</section>
+<section id="editor" hidden><div class="paper">
+<h2>オリジナルテーマ</h2><p class="note">漢字・読み・ヒントを登録すると、3つの練習方法で使えます。4択を作るため、異なる漢字を4字以上登録してください。</p>
+<form id="editorForm"><label for="themeName">テーマ名</label><input id="themeName" required maxlength="32" placeholder="例　木へんの漢字">
+<label for="entries">漢字・読み・ヒント</label><p class="note" id="formatNote">1行に1字。「｜」で区切ります。ヒントは省略でき、別の読みは「、」で区切れます。</p><pre id="example">桜｜さくら｜春に花がさく木
+梅｜うめ｜実を梅干しにする木
+松｜まつ｜葉が針のような木
+杉｜すぎ｜まっすぐ高く伸びる木</pre>
+<textarea id="entries" required maxlength="20000" aria-describedby="formatNote example" spellcheck="false"></textarea>
+<p id="editorMessage" class="msg" role="status"></p><div class="secondary-row"><button class="primary" id="saveTheme" type="submit">テーマを保存</button><button id="cancelEdit" type="button" hidden>編集を取り消す</button></div></form>
+<ul id="customList"></ul><p id="storageNote" class="note" hidden>このブラウザでは保存できません。登録内容と復習記録は、ページを開いている間だけ使えます。</p></div></section>
+</main>
+</body>
+</html>
