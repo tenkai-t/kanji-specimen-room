@@ -8,10 +8,10 @@ const modeNames = {choice:"4択", write:"書き取り", read:"読み"};
 const storageKey = "kanji-specimen-room-v1";
 const byId = id => document.getElementById(id);
 let storageFailed = false;
-let data = {custom:[], review:{}};
+let data = {review:{}};
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
-  if (saved && Array.isArray(saved.custom) && saved.review) data = saved;
+  if (saved?.review && typeof saved.review === "object") data = saved;
 } catch { storageFailed = true; }
 
 function save() {
@@ -24,21 +24,20 @@ let activeMode = "choice";
 let activeRange = "all";
 let currentView = "home";
 let session;
-let editingId;
-const themes = () => [...builtIns, ...data.custom];
-const themeById = id => themes().find(theme => theme.id === id);
-const activeTheme = () => themeById(activeThemeId);
+const activeTheme = () => builtIns.find(theme => theme.id === activeThemeId);
 const reviewKey = (id, mode) => id + "/" + mode;
 function reviewSet(id, mode) {
   const saved = data.review[reviewKey(id, mode)] || [];
   if (id !== "elements") return new Set(saved);
-  const revised = {"鉄":"鐵", "燐":"磷"};
+  const revised = {
+    "鉄":"鐵", "燐":"磷", "矽":"硅", "鎝":"鍀", "砈":"砹",
+    "錼":"鎿", "鈽":"鈈", "鋂":"鎇", "鉳":"錇", "鉲":"鐦",
+  };
   return new Set(saved.map(kanji => revised[kanji] || kanji));
 }
 const kana = text => text.normalize("NFKC").trim().replace(/[ァ-ヶ]/g, letter =>
   String.fromCodePoint(letter.codePointAt(0) - 0x60));
 const isKana = text => /^[ぁ-ゖー]+$/u.test(kana(text));
-const isKanji = text => /^\p{Script=Han}$/u.test(text);
 const clueFor = entry => entry.clue || entry.reading[0];
 const readingLabel = entry => entry.kind === "on" ? "音読み" : "訓読み・和名";
 const katakana = value => value.replace(/[ぁ-ゖ]/g, letter => String.fromCodePoint(letter.codePointAt(0) + 0x60));
@@ -54,15 +53,12 @@ function rangesFor(theme) {
       return {id:String(from), label:`原子番号 ${from}〜${to}`, entries:theme.entries.filter(entry => entry.atomic >= from && entry.atomic <= to)};
     })];
   }
-  if (theme.id === "fish") {
-    return [
-      all,
-      {id:"familiar", label:"基本の30字", entries:theme.entries.slice(0, 30)},
-      {id:"kun", label:"訓読み・和名", entries:theme.entries.filter(entry => entry.kind === "kun")},
-      {id:"on", label:"音読み", entries:theme.entries.filter(entry => entry.kind === "on")},
-    ];
-  }
-  return [all];
+  return [
+    all,
+    {id:"familiar", label:"基本の30字", entries:theme.entries.slice(0, 30)},
+    {id:"kun", label:"訓読み・和名", entries:theme.entries.filter(entry => entry.kind === "kun")},
+    {id:"on", label:"音読み", entries:theme.entries.filter(entry => entry.kind === "on")},
+  ];
 }
 function selectedEntries() {
   const ranges = rangesFor(activeTheme());
@@ -93,19 +89,20 @@ function button(label, action, className) {
 
 function openView(view) {
   currentView = view;
-  for (const id of ["home","quiz","results","editor","catalog"]) byId(id).hidden = id !== view;
-  const active = view === "editor" ? "editorTab" : "homeTab";
-  for (const id of ["homeTab","editorTab"]) byId(id).removeAttribute("aria-current");
-  byId(active).setAttribute("aria-current", "page");
+  for (const id of ["home","quiz","results","catalog"]) byId(id).hidden = id !== view;
+  const homeTab = byId("homeTab");
+  if (view === "home") homeTab.setAttribute("aria-current", "page");
+  else homeTab.removeAttribute("aria-current");
   window.scrollTo(0, 0);
 }
 
 function updateHome() {
-  const cards = themes().map(theme => {
+  byId("storageNote").hidden = !storageFailed;
+  const cards = builtIns.map(theme => {
     const el = button(undefined, () => { activeThemeId = theme.id; activeRange = "all"; updateHome(); byId("theme-" + theme.id).focus(); }, "theme");
     el.id = "theme-" + theme.id;
     el.setAttribute("aria-pressed", String(theme.id === activeThemeId));
-    const icon = node("span", theme.icon, "tile " + (theme.id === "fish" ? "fish" : theme.id === "elements" ? "" : "custom"));
+    const icon = node("span", theme.icon, theme.id === "fish" ? "tile fish" : "tile");
     icon.setAttribute("aria-hidden", "true");
     const title = node("strong", theme.name);
     el.append(icon, title, node("small", theme.entries.length + "字"));
@@ -122,7 +119,6 @@ function updateHome() {
   }));
   if (!ranges.some(range => range.id === activeRange)) activeRange = "all";
   rangeSelect.value = activeRange;
-  byId("rangeSettings").hidden = ranges.length === 1;
   const count = selectedEntries().length;
   const amount = byId("amount");
   for (const option of amount.options) {
@@ -170,10 +166,6 @@ function drawQuestion() {
   const sharedReading = entry.kind && theme.entries.some(other => other !== entry && other.reading.includes(clueFor(entry)));
   related.hidden = mode === "read" || !entry.part || !(entry.kind === "on" || sharedReading);
   related.textContent = entry.part ? "字形のヒント　魚 ＋ " + entry.part : "";
-  const hint = byId("quizHint");
-  hint.hidden = !theme.id.startsWith("custom-") || !entry.hint;
-  hint.open = false;
-  byId("hintText").textContent = entry.hint;
   byId("options").hidden = mode !== "choice";
   byId("reading").hidden = mode !== "read";
   byId("writing").hidden = mode !== "write";
@@ -353,7 +345,6 @@ function leavePractice(destination) {
 }
 byId("quit").onclick = () => leavePractice(showHome);
 byId("homeTab").onclick = () => leavePractice(showHome);
-byId("editorTab").onclick = () => leavePractice(showEditor);
 byId("range").onchange = event => { activeRange = event.target.value; updateHome(); };
 byId("start").onclick = () => {
   const pool = selectedEntries();
@@ -370,92 +361,6 @@ byId("modes").onclick = event => {
   updateHome();
 };
 
-function parseEntries(value) {
-  const rows = value.split(/\r?\n/u).map(line => line.trim()).filter(Boolean);
-  if (rows.length < 4) throw new Error("漢字を4字以上登録してください。");
-  const kanjiUsed = new Set();
-  const usedReadings = new Set();
-  return rows.map((line, index) => {
-    const fields = line.split(/[｜|]/u).map(field => field.trim());
-    const [kanji, names = "", hint = ""] = fields;
-    const reading = [...new Set(names.split(/[、,，]/u).map(kana))];
-    if (fields.length > 3 || !isKanji(kanji) || !reading.every(isKana)) {
-      throw new Error((index + 1) + "件目を「漢字一字｜かなの読み｜ヒント」の形式で入力してください。");
-    }
-    if (kanjiUsed.has(kanji) || reading.some(name => usedReadings.has(name))) {
-      throw new Error((index + 1) + "件目の漢字または読みがほかの行と重複しています。");
-    }
-    kanjiUsed.add(kanji);
-    reading.forEach(name => usedReadings.add(name));
-    return {kanji, reading, hint};
-  });
-}
-function editorMessage(message, error = false) {
-  const el = byId("editorMessage");
-  el.textContent = message;
-  el.classList.toggle("error", error);
-}
-function editTheme(theme) {
-  editingId = theme?.id;
-  byId("themeName").value = theme?.name || "";
-  byId("entries").value = theme?.entries.map(entry => [entry.kanji, entry.reading.join("、"), entry.hint].filter(Boolean).join("｜")).join("\n") || "";
-  byId("saveTheme").textContent = theme ? "変更を保存" : "テーマを保存";
-  byId("cancelEdit").hidden = !theme;
-  editorMessage("");
-}
-function showEditor() {
-  openView("editor");
-  byId("storageNote").hidden = !storageFailed;
-  updateCustomList();
-}
-function updateCustomList() {
-  const rows = data.custom.map(theme => {
-    const li = node("li");
-    const actions = node("div");
-    actions.append(
-      button("編集", () => { editTheme(theme); byId("themeName").focus(); }, "text-button"),
-      button("削除", () => {
-        if (!window.confirm("「" + theme.name + "」と、このテーマの復習記録を削除しますか？")) return;
-        data.custom = data.custom.filter(item => item.id !== theme.id);
-        for (const mode of Object.keys(modeNames)) delete data.review[reviewKey(theme.id, mode)];
-        if (activeThemeId === theme.id) activeThemeId = builtIns[0].id;
-        if (editingId === theme.id) editTheme();
-        save();
-        updateCustomList();
-        editorMessage("テーマを削除しました。");
-      }, "text-button")
-    );
-    li.append(node("strong", theme.name + "（" + theme.entries.length + "字）"), actions);
-    return li;
-  });
-  byId("customList").replaceChildren(...rows);
-}
-byId("cancelEdit").onclick = () => editTheme();
-byId("editorForm").onsubmit = event => {
-  event.preventDefault();
-  const name = byId("themeName").value.trim();
-  if (!name) { editorMessage("テーマ名を入力してください。", true); return; }
-  let entries;
-  try { entries = parseEntries(byId("entries").value); }
-  catch (error) { editorMessage(error.message, true); return; }
-  const previous = themeById(editingId);
-  const theme = {id: previous?.id || "custom-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8), name, icon:entries[0].kanji, entries};
-  if (previous) {
-    data.custom = data.custom.map(item => item.id === theme.id ? theme : item);
-    const retained = new Set(entries.map(entry => entry.kanji));
-    for (const mode of Object.keys(modeNames)) {
-      const key = reviewKey(theme.id, mode);
-      data.review[key] = [...reviewSet(theme.id, mode)].filter(kanji => retained.has(kanji));
-    }
-  } else data.custom.push(theme);
-  activeThemeId = theme.id;
-  activeRange = "all";
-  save();
-  editTheme();
-  updateCustomList();
-  showHome();
-  byId("theme-" + theme.id).focus();
-};
 function showCatalog() {
   byId("catalogTitle").textContent = activeTheme().name + "の一覧";
   byId("catalogSearch").value = "";
